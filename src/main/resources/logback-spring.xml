@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Định dạng hiển thị Log -->
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n" />
+
+    <!-- 1. CẤU HÌNH CHO MÔI TRƯỜNG DEV -->
+    <springProfile name="dev">
+        <!-- Appender in ra Console -->
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+        </appender>
+
+        <!-- Root logger mức DEBUG cho Dev -->
+        <root level="DEBUG">
+            <appender-ref ref="CONSOLE" />
+        </root>
+    </springProfile>
+
+    <!-- 2. CẤU HÌNH CHO MÔI TRƯỜNG PROD -->
+    <springProfile name="prod">
+        <!-- Appender ghi ra File và tự động cuộn (Rotation) -->
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/app.log</file>
+
+            <!-- Chính sách cuộn file theo thời gian và dung lượng -->
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <!-- Tên file sau khi được cuộn/nén -->
+                <fileNamePattern>logs/app-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+
+                <!-- Cắt file khi vượt quá 10MB -->
+                <maxFileSize>10MB</maxFileSize>
+
+                <!-- Giữ tối đa 30 ngày -->
+                <maxHistory>30</maxHistory>
+
+                <!-- Giới hạn tổng dung lượng kho log (Tùy chọn thêm để an toàn) -->
+                <totalSizeCap>3GB</totalSizeCap>
+            </rollingPolicy>
+
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+        </appender>
+
+        <!-- Root logger mức INFO cho Prod -->
+        <root level="INFO">
+            <appender-ref ref="FILE" />
+        </root>
+    </springProfile>
+
+</configuration>

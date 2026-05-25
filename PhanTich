@@ -1,0 +1,15 @@
+# Phân Tích Sự Khác Biệt Cấu Hình Log Giữa Môi Trường Dev và Prod
+
+## 1. Mục đích cấu hình
+* **Môi trường Dev (Development):** Phục vụ cho việc lập trình, tìm lỗi (debug) nhanh chóng nên cần hiển thị trực quan ngay trên Console của IDE. Không cần lưu file vì ứng dụng khởi động lại liên tục.
+* **Môi trường Prod (Production):** Phục vụ vận hành thực tế. Cần lưu lại lịch sử log vào file để kiểm tra khi hệ thống gặp lỗi, đồng thời phải tối ưu dung lượng đĩa cứng bằng cách giới hạn kích thước và thời gian lưu trữ.
+
+## 2. Bảng so sánh chi tiết
+
+
+| Tiêu chí                          | Môi trường Dev                                            | Môi trường Prod |
+| **Mức độ Log (Log Level)**        | `DEBUG` (Bao gồm đầy đủ thông tin chi tiết của hệ thống). | `INFO` (Chỉ ghi các thông tin quan trọng để tránh quá tải dung lượng). |
+| **Nơi xuất dữ liệu (Appender)**   | `ConsoleAppender` (In ra màn hình Console).               | `RollingFileAppender` (Ghi vào file và tự động cuộn/nén). |
+| **Tên file Log**                  | Không ghi ra file.                                        | `app.log` |
+| **Quy tắc cuộn (Rotation)**       | Không có.                                                 | Cắt file khi vượt quá **10MB**, tự động nén thành file `.gz`. |
+| **Thời gian lưu trữ**             | Không có.                                                 | Giữ tối đa trong vòng **30 ngày**, các file cũ hơn sẽ tự động bị xóa. |
